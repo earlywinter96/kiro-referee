@@ -1,4 +1,4 @@
-#⚖️ Kiro Week 6 – The Referee
+## ⚖️ Kiro Week 6 – The Referee
 
 ### AI API Decision Referee (Gemini-powered)
 
@@ -166,3 +166,4 @@ Details are documented in `.kiro/kiro-notes.md`.
 This project demonstrates how AI can be used **not to replace decisions**, but to **support better decision-making**.
 
 That is the core idea behind **Kiro Week 6 – The Referee**.
+
