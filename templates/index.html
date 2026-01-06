@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kiro – The Referee</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <span class="badge">Kiro Week 6 · The Referee</span>
+        <h1>⚖️ AI API Decision Referee</h1>
+        <p>
+            A decision-support tool that compares AI APIs, explains trade-offs,
+            and helps you choose the right option instead of giving a single answer.
+        </p>
+
+        <form method="POST">
+            <input name="need" placeholder="e.g. Budget startup needing multimodal AI & scalability" required>
+            <button type="submit">Analyze</button>
+        </form>
+    </div>
+
+    {% if data %}
+
+    <div class="grid">
+        {% for tool, details in data.comparison.items() %}
+        <div class="card">
+            <h3>{{ tool }}</h3>
+
+            <strong>Pros</strong>
+            <ul>
+                {% for p in details.pros %}
+                <li class="pro">✔ {{ p }}</li>
+                {% endfor %}
+            </ul>
+
+            <strong>Cons</strong>
+            <ul>
+                {% for c in details.cons %}
+                <li class="con">✖ {{ c }}</li>
+                {% endfor %}
+            </ul>
+
+            <p><strong>Best For:</strong> {{ details.best_for }}</p>
+            <p><strong>Risks:</strong> {{ details.risks }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>⚖️ Key Trade-offs</h2>
+        <ul>
+            {% for t in data.trade_offs %}
+            <li>{{ t }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="recommendation">
+        <h2>🏁 Referee Recommendation</h2>
+        <p><strong>{{ data.recommendation }}</strong></p>
+        <p>{{ data.reasoning }}</p>
+    </div>
+
+    {% endif %}
+
+    <div class="footer">
+        Built for Kiro Challenge · Decision over answers · Real-world trade-offs
+    </div>
+
+</div>
+
+</body>
+</html>
